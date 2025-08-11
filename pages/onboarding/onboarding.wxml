@@ -1,0 +1,88 @@
+<view class="onboarding-container safe-area-top">
+  <!-- 主内容区域 -->
+  <view class="content-area">
+    <!-- 标题 -->
+    <view class="title-section">
+      <text class="title text-3xl font-light">你好，我是明镜，我一直在这里等你。</text>
+    </view>
+
+    <!-- 说明文本 -->
+    <view class="subtitle-section">
+      <text class="subtitle text-lg text-light-gray">不止情绪宣泄：即使没有急切的情绪，也可以只是想要记录。</text>
+    </view>
+
+    <!-- 三个开关设置 -->
+    <view class="toggles-section">
+      <view class="toggle-item">
+        <view class="toggle-content">
+          <text class="toggle-label">仅本地保存</text>
+          <switch 
+            checked="{{settings.localOnly}}"
+            bindchange="onToggleLocal"
+            color="#ffffff"/>
+        </view>
+      </view>
+
+      <view class="toggle-item">
+        <view class="toggle-content">
+          <text class="toggle-label">每周总结</text>
+          <switch 
+            checked="{{settings.weeklyReport}}"
+            bindchange="onToggleWeekly"
+            color="#ffffff"/>
+        </view>
+      </view>
+
+      <view class="toggle-item">
+        <view class="toggle-content">
+          <text class="toggle-label">危机时提醒资源</text>
+          <switch 
+            checked="{{settings.sosReminder}}"
+            bindchange="onToggleSOS"
+            color="#ffffff"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- 目标选择 -->
+    <view class="goal-section">
+      <text class="goal-title text-xl font-medium">你来这里想得到什么？</text>
+      <view class="goal-options">
+        <view 
+          class="goal-option {{selectedGoal === 'vent' ? 'goal-selected' : ''}}"
+          bindtap="selectGoal"
+          data-goal="vent">
+          <text class="goal-text">宣泄</text>
+        </view>
+        <view 
+          class="goal-option {{selectedGoal === 'clarity' ? 'goal-selected' : ''}}"
+          bindtap="selectGoal"
+          data-goal="clarity">
+          <text class="goal-text">理清头绪</text>
+        </view>
+        <view 
+          class="goal-option {{selectedGoal === 'solution' ? 'goal-selected' : ''}}"
+          bindtap="selectGoal"
+          data-goal="solution">
+          <text class="goal-text">获得办法</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作区 -->
+  <view class="action-section safe-area-bottom">
+    <button 
+      class="btn {{selectedGoal ? 'btn-primary' : 'btn-disabled'}}"
+      disabled="{{!selectedGoal}}"
+      bindtap="onStart">
+      开始
+    </button>
+    
+    <button 
+      class="btn btn-secondary"
+      bindtap="onPreview">
+      先看看
+    </button>
+  </view>
+</view>

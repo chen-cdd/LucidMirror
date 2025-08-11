@@ -1,0 +1,129 @@
+<view class="toolbox-container safe-area-top">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">工具箱</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <scroll-view class="content-scroll" scroll-y="true">
+    <!-- 快速记录 -->
+    <view class="quick-record-section">
+      <view class="section-title">
+        <text class="title-text">快速记录</text>
+      </view>
+      <view class="quick-record-input">
+        <input 
+          class="record-input" 
+          placeholder="随手记下一件小事..."
+          value="{{quickNote}}"
+          bindinput="onQuickNoteInput"/>
+        <view class="record-actions">
+          <view class="record-voice" bindtap="quickVoiceRecord">
+            <text class="action-icon">🎤</text>
+          </view>
+          <view class="record-send {{quickNote ? 'active' : ''}}" bindtap="sendQuickNote">
+            <text class="action-icon">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 置顶工具 -->
+    <view class="pinned-section" wx:if="{{pinnedTools.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">置顶工具</text>
+      </view>
+      <view class="tools-grid">
+        <view 
+          wx:for="{{pinnedTools}}" 
+          wx:key="id"
+          class="tool-card pinned"
+          bindtap="useTool"
+          data-tool="{{item}}">
+          <view class="tool-header">
+            <text class="tool-title">{{item.title}}</text>
+            <view class="tool-menu" bindtap="showToolMenu" data-tool="{{item}}">
+              <text class="menu-icon">⋯</text>
+            </view>
+          </view>
+          <text class="tool-description">{{item.description}}</text>
+          <text class="tool-duration">{{item.duration}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近使用 -->
+    <view class="recent-section" wx:if="{{recentTools.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">最近使用</text>
+      </view>
+      <view class="tools-list">
+        <view 
+          wx:for="{{recentTools}}" 
+          wx:key="id"
+          class="tool-item"
+          bindtap="useTool"
+          data-tool="{{item}}">
+          <view class="tool-info">
+            <text class="tool-name">{{item.title}}</text>
+            <text class="tool-desc">{{item.description}}</text>
+            <text class="tool-meta">{{item.lastUsed}}</text>
+          </view>
+          <view class="tool-action">
+            <text class="action-text">使用</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 按标签分组 -->
+    <view class="category-section" wx:if="{{categorizedTools.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">所有工具</text>
+      </view>
+      <view wx:for="{{categorizedTools}}" wx:key="category" class="category-group">
+        <view class="category-header">
+          <text class="category-title">{{item.category}}</text>
+          <text class="category-count">{{item.tools.length}}</text>
+        </view>
+        <view class="tools-list">
+          <view 
+            wx:for="{{item.tools}}" 
+            wx:for-item="tool"
+            wx:key="id"
+            class="tool-item"
+            bindtap="useTool"
+            data-tool="{{tool}}">
+            <view class="tool-info">
+              <text class="tool-name">{{tool.title}}</text>
+              <text class="tool-desc">{{tool.description}}</text>
+            </view>
+            <view class="tool-action">
+              <text class="action-text">使用</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{allTools.length === 0}}">
+      <view class="empty-icon">
+        <text class="icon-text">🧰</text>
+      </view>
+      <text class="empty-title">工具箱还是空的</text>
+      <text class="empty-subtitle">通过"给个办法"功能添加有效的方法到工具箱</text>
+      <view class="empty-action" bindtap="goToAction">
+        <text class="action-text">去获取方法</text>
+      </view>
+    </view>
+
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

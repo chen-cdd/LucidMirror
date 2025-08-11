@@ -1,0 +1,71 @@
+<view class="weekly-container safe-area-top">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">本周概览</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <scroll-view class="content-scroll" scroll-y="true">
+    <view class="weekly-summary">
+      <text class="summary-title">这一周，你做得很好</text>
+      <text class="summary-subtitle">{{weekRange}}</text>
+    </view>
+
+    <!-- 数据概览 -->
+    <view class="stats-section">
+      <view class="stat-card">
+        <text class="stat-number">{{weeklyData.recordCount}}</text>
+        <text class="stat-label">次记录</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-number">{{weeklyData.breathingCount}}</text>
+        <text class="stat-label">次呼吸练习</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-number">{{weeklyData.skillUsage}}</text>
+        <text class="stat-label">个技能尝试</text>
+      </view>
+    </view>
+
+    <!-- 触发模式Top3 -->
+    <view class="triggers-section" wx:if="{{topTriggers.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">本周触发 Top3</text>
+      </view>
+      <view wx:for="{{topTriggers}}" wx:key="index" class="trigger-item">
+        <text class="trigger-name">{{item.name}}</text>
+        <text class="trigger-count">{{item.count}} 次</text>
+      </view>
+    </view>
+
+    <!-- 最有效方法 -->
+    <view class="effective-section" wx:if="{{mostEffective}}">
+      <view class="section-title">
+        <text class="title-text">最有效方法</text>
+      </view>
+      <view class="effective-card">
+        <text class="effective-title">{{mostEffective.title}}</text>
+        <text class="effective-rate">{{mostEffective.successRate}}% 有效率</text>
+        <text class="effective-desc">{{mostEffective.description}}</text>
+      </view>
+    </view>
+
+    <!-- 趋势小结 -->
+    <view class="trends-section">
+      <view class="section-title">
+        <text class="title-text">趋势观察</text>
+      </view>
+      <view class="trend-item" wx:for="{{trends}}" wx:key="index">
+        <text class="trend-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

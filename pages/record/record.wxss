@@ -1,0 +1,484 @@
+.record-container {
+  height: 100vh;
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 48rpx;
+  height: 88rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-left, .nav-right {
+  flex: 1;
+}
+
+.nav-left {
+  text-align: left;
+}
+
+.nav-right {
+  text-align: right;
+}
+
+.nav-title {
+  flex: 2;
+  text-align: center;
+}
+
+.nav-back {
+  font-size: 40rpx;
+  color: #ffffff;
+  font-weight: 300;
+}
+
+.nav-text {
+  font-size: 36rpx;
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+/* 内容区域 */
+.content-area {
+  flex: 1;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标签显示 */
+.chip-display {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.chip {
+  display: inline-block;
+  padding: 20rpx 32rpx;
+  background-color: #333333;
+  border-radius: 40rpx;
+}
+
+.chip-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* 语音录制区域 */
+.voice-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.voice-status {
+  margin-bottom: 48rpx;
+}
+
+.status-text {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  letter-spacing: 1rpx;
+}
+
+/* 波形显示 */
+.waveform-container {
+  margin: 48rpx 0;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  height: 100%;
+}
+
+.wave-bar {
+  width: 6rpx;
+  background: linear-gradient(to top, #ffffff, rgba(255, 255, 255, 0.6));
+  border-radius: 3rpx;
+  animation: wave-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes wave-pulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* 静音提示 */
+.silence-hint {
+  margin: 24rpx 0;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+.hint-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+/* 录音按钮 */
+.record-button-container {
+  margin: 48rpx 0;
+}
+
+.record-button {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.record-button:active {
+  transform: scale(0.95);
+}
+
+.record-button.recording {
+  background: radial-gradient(circle, rgba(255, 100, 100, 0.3) 0%, rgba(255, 100, 100, 0.1) 100%);
+  border-color: rgba(255, 100, 100, 0.6);
+  animation: recording-pulse 1s ease-in-out infinite;
+}
+
+@keyframes recording-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.button-inner {
+  text-align: center;
+}
+
+.button-text {
+  font-size: 24rpx;
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+/* 语音操作按钮 */
+.voice-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 48rpx;
+}
+
+.action-button {
+  padding: 24rpx 32rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.action-button.primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.action-button.secondary {
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.action-button:active {
+  transform: scale(0.98);
+}
+
+.action-text {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 文本输入区域 */
+.text-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.text-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  padding: 32rpx;
+  color: #ffffff;
+  font-size: 32rpx;
+  line-height: 1.6;
+  min-height: 300rpx;
+}
+
+.text-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.text-counter {
+  text-align: right;
+  margin: 16rpx 0;
+}
+
+.counter-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.send-button-container {
+  text-align: center;
+  margin: 32rpx 0;
+}
+
+.send-button {
+  padding: 32rpx 64rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.send-button.active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.send-button.disabled {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.send-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 模式切换 */
+.mode-toggle {
+  display: flex;
+  margin: 32rpx 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12rpx;
+  padding: 8rpx;
+}
+
+.toggle-option {
+  flex: 1;
+  padding: 20rpx;
+  text-align: center;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.toggle-option.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toggle-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 呼吸建议 */
+.breath-suggestion {
+  margin-top: auto;
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.suggestion-button {
+  padding: 24rpx 32rpx;
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.suggestion-button:active {
+  transform: scale(0.98);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.suggestion-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* 接收确认弹窗 */
+.receipt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.receipt-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.receipt-content {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  padding: 64rpx 48rpx;
+  margin: 48rpx;
+  text-align: center;
+  max-width: 600rpx;
+}
+
+.receipt-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.receipt-info {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 32rpx;
+  letter-spacing: 1rpx;
+}
+
+.receipt-responses {
+  margin: 48rpx 0;
+  padding: 32rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+}
+
+.response-text {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  font-style: italic;
+  letter-spacing: 0.5rpx;
+}
+
+.receipt-actions {
+  margin: 32rpx 0;
+}
+
+.receipt-button {
+  padding: 24rpx 48rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.receipt-button:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.receipt-button-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 后续建议 */
+.next-suggestion {
+  margin-top: 48rpx;
+  padding-top: 32rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.suggestion-title {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 32rpx;
+}
+
+.suggestion-options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.suggestion-option {
+  flex: 1;
+  padding: 20rpx 16rpx;
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 12rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.suggestion-option:active {
+  transform: scale(0.98);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.option-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 动效降级 */
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar,
+  .record-button.recording,
+  .silence-hint {
+    animation: none;
+  }
+  
+  .record-button:active,
+  .action-button:active,
+  .send-button:active,
+  .suggestion-button:active,
+  .receipt-button:active,
+  .suggestion-option:active {
+    transform: none;
+  }
+  
+  * {
+    transition: opacity 0.15s ease !important;
+  }
+}

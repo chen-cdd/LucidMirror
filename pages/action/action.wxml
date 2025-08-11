@@ -1,0 +1,117 @@
+<view class="action-container safe-area-top">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">给个办法</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="content-area">
+    <!-- 技能卡 -->
+    <view class="skill-card">
+      <view class="skill-header">
+        <text class="skill-title">{{skillCard.title}}</text>
+        <text class="skill-subtitle">{{skillCard.subtitle}}</text>
+      </view>
+
+      <view class="skill-description">
+        <text class="description-text">{{skillCard.description}}</text>
+      </view>
+
+      <view class="skill-steps">
+        <text class="steps-title">具体步骤：</text>
+        <view wx:for="{{skillCard.steps}}" wx:key="index" class="step-item">
+          <text class="step-number">{{index + 1}}.</text>
+          <text class="step-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 开始按钮 -->
+      <view class="start-section">
+        <view class="start-button {{isActive ? 'active' : ''}}" bindtap="startSkill">
+          <text class="start-text">{{isActive ? '进行中...' : '现在试一试'}}</text>
+        </view>
+        
+        <text class="duration-text" wx:if="{{!isActive}}">预计用时：{{skillCard.duration}}</text>
+      </view>
+    </view>
+
+    <!-- 进度显示 -->
+    <view class="progress-section" wx:if="{{isActive}}">
+      <view class="progress-circle">
+        <text class="progress-time">{{timeLeft}}</text>
+      </view>
+      <text class="progress-text">保持专注，你正在做得很好</text>
+      
+      <view class="progress-actions">
+        <view class="progress-button secondary" bindtap="pauseSkill">
+          <text class="button-text">暂停</text>
+        </view>
+        <view class="progress-button primary" bindtap="completeSkill">
+          <text class="button-text">完成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 完成反馈 -->
+    <view class="feedback-section" wx:if="{{showFeedback}}">
+      <view class="feedback-card">
+        <text class="feedback-title">感觉如何？</text>
+        
+        <view class="feedback-options">
+          <view 
+            class="feedback-option {{selectedFeedback === 'better' ? 'selected' : ''}}"
+            bindtap="selectFeedback"
+            data-value="better">
+            <text class="option-text">😊 好一些</text>
+          </view>
+          <view 
+            class="feedback-option {{selectedFeedback === 'invalid' ? 'selected' : ''}}"
+            bindtap="selectFeedback"
+            data-value="invalid">
+            <text class="option-text">😐 无效</text>
+          </view>
+          <view 
+            class="feedback-option {{selectedFeedback === 'notyet' ? 'selected' : ''}}"
+            bindtap="selectFeedback"
+            data-value="notyet">
+            <text class="option-text">🤔 还没试</text>
+          </view>
+        </view>
+
+        <view class="feedback-actions" wx:if="{{selectedFeedback}}">
+          <view class="action-button secondary" bindtap="tryAgain">
+            <text class="action-text">再试一次</text>
+          </view>
+          <view class="action-button primary" bindtap="addToToolbox">
+            <text class="action-text">加入工具箱</text>
+          </view>
+        </view>
+      </div>
+    </view>
+
+    <!-- 提醒设置 -->
+    <view class="reminder-section" wx:if="{{!isActive && !showFeedback}}">
+      <view class="reminder-card">
+        <text class="reminder-title">设置提醒</text>
+        <text class="reminder-subtitle">在需要时提醒你使用这个方法</text>
+        
+        <view class="reminder-options">
+          <view class="reminder-option" bindtap="setTimeReminder">
+            <text class="reminder-text">⏰ 定时提醒</text>
+            <text class="reminder-desc">每天特定时间</text>
+          </view>
+          <view class="reminder-option" bindtap="setContextReminder">
+            <text class="reminder-text">📱 情境提醒</text>
+            <text class="reminder-desc">打开特定应用时</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

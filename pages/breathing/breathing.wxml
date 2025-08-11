@@ -1,0 +1,132 @@
+<view class="breathing-container safe-area-top">
+  <!-- 顶部导航 -->
+  <view class="nav-bar" wx:if="{{!isBreathing}}">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">安稳呼吸</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 呼吸主界面 -->
+  <view class="breathing-main {{isBreathing ? 'fullscreen' : ''}}">
+    <!-- 准备状态 -->
+    <view class="prepare-state" wx:if="{{!isBreathing && !isFinished}}">
+      <view class="prepare-content">
+        <text class="prepare-title">准备开始 60 秒安稳呼吸</text>
+        <text class="prepare-subtitle">找个舒适的姿势，跟随呼吸圆圈的节奏</text>
+        
+        <view class="breathing-preview">
+          <view class="breathing-circle preview"></view>
+        </view>
+
+        <view class="prepare-instructions">
+          <text class="instruction-item">• 吸气时圆圈变大</text>
+          <text class="instruction-item">• 呼气时圆圈变小</text>
+          <text class="instruction-item">• 保持自然的呼吸节奏</text>
+        </view>
+
+        <view class="start-button" bindtap="startBreathing">
+          <text class="start-text">开始呼吸</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 呼吸进行中 -->
+    <view class="breathing-active" wx:if="{{isBreathing}}">
+      <!-- 计时器 -->
+      <view class="timer-display">
+        <text class="timer-text">{{timeDisplay}}</text>
+      </view>
+
+      <!-- 呼吸圆圈 -->
+      <view class="breathing-center">
+        <view class="breathing-circle {{breathingPhase}}" style="animation-duration: {{breathingCycleDuration}}ms;">
+          <view class="circle-inner">
+            <text class="phase-text">{{phaseText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 引导文字 -->
+      <view class="breathing-guidance">
+        <text class="guidance-text">{{guidanceText}}</text>
+      </view>
+
+      <!-- 进度指示 -->
+      <view class="progress-indicator">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{progress}}%;"></view>
+        </view>
+        <text class="progress-text">{{Math.floor(progress)}}%</text>
+      </view>
+
+      <!-- 暂停按钮 -->
+      <view class="pause-button" bindtap="pauseBreathing">
+        <text class="pause-text">暂停</text>
+      </view>
+    </view>
+
+    <!-- 完成状态 -->
+    <view class="finished-state" wx:if="{{isFinished}}">
+      <view class="finished-content">
+        <view class="success-icon">
+          <text class="success-text">✓</text>
+        </view>
+        
+        <text class="finished-title">呼吸练习完成</text>
+        <text class="finished-subtitle">很好！你已经完成了 60 秒的安稳呼吸</text>
+
+        <!-- 紧张感评估 -->
+        <view class="tension-assessment">
+          <text class="assessment-title">现在的紧张感 (0-10)</text>
+          <view class="tension-slider">
+            <slider 
+              min="0" 
+              max="10" 
+              value="{{tensionScore}}"
+              bindchange="onTensionChange"
+              activeColor="#ffffff"
+              backgroundColor="rgba(255,255,255,0.3)"
+              block-color="#ffffff"
+              block-size="20"/>
+          </view>
+          <view class="slider-labels">
+            <text class="label-left">0 很放松</text>
+            <text class="label-right">10 很紧张</text>
+          </view>
+          <text class="current-score">当前：{{tensionScore}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="finished-actions">
+          <view class="action-button secondary" bindtap="restartBreathing">
+            <text class="action-text">再来一次</text>
+          </view>
+          <view class="action-button primary" bindtap="handleFinished">
+            <text class="action-text">{{nextActionText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 暂停弹窗 -->
+  <view class="pause-overlay {{showPauseOverlay ? 'show' : ''}}" wx:if="{{showPauseOverlay}}">
+    <view class="pause-content">
+      <text class="pause-title">暂停中</text>
+      <text class="pause-subtitle">随时准备好继续</text>
+      
+      <view class="pause-actions">
+        <view class="pause-action" bindtap="resumeBreathing">
+          <text class="pause-action-text">继续</text>
+        </view>
+        <view class="pause-action secondary" bindtap="stopBreathing">
+          <text class="pause-action-text">结束</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
