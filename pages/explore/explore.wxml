@@ -1,0 +1,120 @@
+<view class="explore-container safe-area-top">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">理清头绪</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="content-area">
+    <!-- 步骤指示 -->
+    <view class="step-indicator">
+      <text class="step-text">{{currentStep}}/2</text>
+    </view>
+
+    <!-- 感受标签选择 -->
+    <view class="chips-section" wx:if="{{currentStep === 1}}">
+      <view class="section-title">
+        <text class="title-text">最近的感受</text>
+        <text class="title-subtitle">这些是你近期常见的感受/阻碍；没有急切情绪时，也可以当作日记标签来用。</text>
+      </view>
+      
+      <view class="chips-container">
+        <view 
+          wx:for="{{recentChips}}" 
+          wx:key="index"
+          class="chip {{selectedChip === item ? 'chip-selected' : ''}}"
+          bindtap="selectChip"
+          data-chip="{{item}}">
+          <text class="chip-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 第一个问题 -->
+      <view class="question-section" wx:if="{{selectedChip}}">
+        <text class="question-title">关于{{selectedChip}}，更接近哪种？</text>
+        <view class="options-container">
+          <view 
+            wx:for="{{questionOptions}}" 
+            wx:key="value"
+            class="option-item {{selectedOption === item.value ? 'option-selected' : ''}}"
+            bindtap="selectOption"
+            data-value="{{item.value}}">
+            <text class="option-text">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="step-action" wx:if="{{selectedOption}}">
+        <view class="action-button primary" bindtap="nextStep">
+          <text class="action-text">下一步</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 触发场景选择 -->
+    <view class="scenario-section" wx:if="{{currentStep === 2}}">
+      <view class="section-title">
+        <text class="title-text">当时你在做什么？</text>
+      </view>
+      
+      <view class="scenario-grid">
+        <view 
+          wx:for="{{scenarioOptions}}" 
+          wx:key="value"
+          class="scenario-item {{selectedScenario === item.value ? 'scenario-selected' : ''}}"
+          bindtap="selectScenario"
+          data-value="{{item.value}}">
+          <text class="scenario-text">{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 轻补充 -->
+      <view class="thought-section" wx:if="{{selectedScenario}}">
+        <text class="thought-title">当时脑子里闪过的第一句话是？（可选）</text>
+        <textarea
+          class="thought-input"
+          placeholder="例如：开头太差会被否定"
+          value="{{thoughtInput}}"
+          bindinput="onThoughtInput"
+          maxlength="30">
+        </textarea>
+        <view class="input-counter">
+          <text class="counter-text">{{thoughtInput.length}}/30</text>
+        </view>
+      </view>
+
+      <view class="step-action" wx:if="{{selectedScenario}}">
+        <view class="action-button primary" bindtap="generateMicroMode">
+          <text class="action-text">给我一个当场可做的方法</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 生成结果 -->
+    <view class="result-section" wx:if="{{generatedMicroMode}}">
+      <view class="result-card">
+        <text class="result-title">识别到的模式</text>
+        <view class="micromode-preview">
+          <text class="mode-title">{{generatedMicroMode.title}}</text>
+          <text class="mode-trigger">触发场景：{{generatedMicroMode.trigger}}</text>
+          <text class="mode-thought" wx:if="{{generatedMicroMode.thought}}">想法：{{generatedMicroMode.thought}}</text>
+        </view>
+        
+        <view class="result-actions">
+          <view class="action-button secondary" bindtap="restartExplore">
+            <text class="action-text">重新探索</text>
+          </view>
+          <view class="action-button primary" bindtap="goToAction">
+            <text class="action-text">获得解决方法</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

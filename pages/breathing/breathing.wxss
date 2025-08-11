@@ -1,0 +1,478 @@
+.breathing-container {
+  height: 100vh;
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 48rpx;
+  height: 88rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-left, .nav-right {
+  flex: 1;
+}
+
+.nav-back {
+  font-size: 40rpx;
+  color: #ffffff;
+  font-weight: 300;
+}
+
+.nav-text {
+  font-size: 36rpx;
+  color: #ffffff;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* 主界面 */
+.breathing-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+}
+
+.breathing-main.fullscreen {
+  padding: 0;
+  background: #000000;
+}
+
+/* 准备状态 */
+.prepare-content {
+  text-align: center;
+  max-width: 600rpx;
+}
+
+.prepare-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+.prepare-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 64rpx;
+  line-height: 1.5;
+}
+
+.breathing-preview {
+  margin: 64rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+.breathing-circle {
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  border: 2rpx solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.breathing-circle.preview {
+  animation: breathing-preview 4s ease-in-out infinite;
+}
+
+@keyframes breathing-preview {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* 呼吸动画 */
+.breathing-circle.inhale {
+  animation: inhale-animation ease-in-out infinite;
+}
+
+.breathing-circle.exhale {
+  animation: exhale-animation ease-in-out infinite;
+}
+
+@keyframes inhale-animation {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+@keyframes exhale-animation {
+  0% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+.circle-inner {
+  text-align: center;
+}
+
+.phase-text {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.prepare-instructions {
+  margin: 48rpx 0;
+}
+
+.instruction-item {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 16rpx;
+  text-align: left;
+}
+
+.start-button {
+  margin-top: 64rpx;
+  padding: 32rpx 64rpx;
+  background: #ffffff;
+  color: #000000;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.start-button:active {
+  transform: scale(0.98);
+  background: #f0f0f0;
+}
+
+.start-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 呼吸进行中 */
+.breathing-active {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.timer-display {
+  position: absolute;
+  top: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timer-text {
+  font-size: 48rpx;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 2rpx;
+}
+
+.breathing-center {
+  margin: 64rpx 0;
+}
+
+.breathing-center .breathing-circle {
+  width: 400rpx;
+  height: 400rpx;
+}
+
+.breathing-guidance {
+  margin: 48rpx 0;
+}
+
+.guidance-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  letter-spacing: 1rpx;
+}
+
+.progress-indicator {
+  position: absolute;
+  bottom: 200rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300rpx;
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2rpx;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 2rpx;
+  transition: width 1s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.pause-button {
+  position: absolute;
+  bottom: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16rpx 32rpx;
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 12rpx;
+}
+
+.pause-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 完成状态 */
+.finished-content {
+  text-align: center;
+  max-width: 600rpx;
+}
+
+.success-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 48rpx;
+}
+
+.success-text {
+  font-size: 64rpx;
+  color: #ffffff;
+  font-weight: 300;
+}
+
+.finished-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 24rpx;
+}
+
+.finished-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 64rpx;
+  line-height: 1.5;
+}
+
+/* 紧张感评估 */
+.tension-assessment {
+  margin: 48rpx 0;
+  padding: 32rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+}
+
+.assessment-title {
+  display: block;
+  font-size: 28rpx;
+  color: #ffffff;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.tension-slider {
+  margin: 24rpx 0;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.label-left,
+.label-right {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.current-score {
+  display: block;
+  text-align: center;
+  font-size: 28rpx;
+  color: #ffffff;
+  margin-top: 16rpx;
+  font-weight: 500;
+}
+
+.finished-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 48rpx;
+}
+
+.action-button {
+  flex: 1;
+  padding: 32rpx 24rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.action-button.primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.action-button.secondary {
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.action-button:active {
+  transform: scale(0.98);
+}
+
+.action-text {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 暂停弹窗 */
+.pause-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pause-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pause-content {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  padding: 64rpx 48rpx;
+  text-align: center;
+  max-width: 400rpx;
+  margin: 48rpx;
+}
+
+.pause-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 16rpx;
+}
+
+.pause-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 48rpx;
+}
+
+.pause-actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.pause-action {
+  flex: 1;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.pause-action.secondary {
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.pause-action:active {
+  transform: scale(0.98);
+}
+
+.pause-action-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 动效降级 */
+@media (prefers-reduced-motion: reduce) {
+  .breathing-circle.preview,
+  .breathing-circle.inhale,
+  .breathing-circle.exhale {
+    animation: none;
+  }
+  
+  .start-button:active,
+  .action-button:active,
+  .pause-action:active {
+    transform: none;
+  }
+  
+  * {
+    transition: opacity 0.15s ease !important;
+  }
+}

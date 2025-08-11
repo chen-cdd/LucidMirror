@@ -1,11 +1,29 @@
 {
-  "pages":[
-    "pages/index/index"
+  "pages": [
+    "pages/onboarding/onboarding",
+    "pages/mirror/mirror",
+    "pages/inner-world/inner-world",
+    "pages/record/record",
+    "pages/breathing/breathing",
+    "pages/explore/explore",
+    "pages/action/action",
+    "pages/toolbox/toolbox",
+    "pages/weekly/weekly",
+    "pages/safety/safety"
   ],
-  "window":{
-    "backgroundTextStyle":"light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Mini Program",
-    "navigationBarTextStyle":"black"
-  }
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#000000",
+    "navigationBarTitleText": "明镜",
+    "navigationBarTextStyle": "white",
+    "navigationStyle": "custom",
+    "backgroundColor": "#000000"
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于语音记录功能"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
 }

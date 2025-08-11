@@ -1,0 +1,153 @@
+<view class="record-container safe-area-top">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">随手记录</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <view class="content-area">
+    <!-- 标签显示 -->
+    <view class="chip-display" wx:if="{{selectedChip}}">
+      <view class="chip">
+        <text class="chip-text">{{selectedChip}}</text>
+      </view>
+    </view>
+
+    <!-- 语音录制区域 -->
+    <view class="voice-section" wx:if="{{!textMode}}">
+      <view class="voice-status">
+        <text class="status-text" wx:if="{{!isRecording && !recordedAudio}}">按住下方按钮开始录音</text>
+        <text class="status-text" wx:if="{{isRecording}}">正在录音中...</text>
+        <text class="status-text" wx:if="{{recordedAudio && !isRecording}}">录音完成</text>
+      </view>
+
+      <!-- 语音波形显示 -->
+      <view class="waveform-container" wx:if="{{isRecording}}">
+        <view class="waveform">
+          <view wx:for="{{waveformData}}" wx:key="index" class="wave-bar" style="height: {{item}}%;"></view>
+        </view>
+      </view>
+
+      <!-- 静音提示 -->
+      <view class="silence-hint" wx:if="{{showSilenceHint}}">
+        <text class="hint-text">我在听，慢慢来。</text>
+      </view>
+
+      <!-- 录音按钮 -->
+      <view class="record-button-container">
+        <view 
+          class="record-button {{isRecording ? 'recording' : ''}}"
+          bindtouchstart="startRecording"
+          bindtouchend="stopRecording"
+          bindtap="toggleRecording">
+          <view class="button-inner">
+            <text class="button-text" wx:if="{{!isRecording}}">按住录音</text>
+            <text class="button-text" wx:if="{{isRecording}}">录音中</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 录音操作 -->
+      <view class="voice-actions" wx:if="{{recordedAudio}}">
+        <view class="action-button secondary" bindtap="playRecording">
+          <text class="action-text">播放</text>
+        </view>
+        <view class="action-button secondary" bindtap="reRecord">
+          <text class="action-text">重录</text>
+        </view>
+        <view class="action-button primary" bindtap="sendVoice">
+          <text class="action-text">发送</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 文本输入区域 -->
+    <view class="text-section" wx:if="{{textMode}}">
+      <textarea
+        class="text-input"
+        placeholder="说说现在的心绪，或随手记下一件小事......"
+        value="{{textContent}}"
+        bindinput="onTextInput"
+        auto-height
+        maxlength="500"
+        show-confirm-bar="{{false}}">
+      </textarea>
+      
+      <view class="text-counter">
+        <text class="counter-text">{{textContent.length}}/500</text>
+      </view>
+
+      <!-- 发送按钮 -->
+      <view class="send-button-container">
+        <view 
+          class="send-button {{textContent.trim() ? 'active' : 'disabled'}}"
+          bindtap="sendText">
+          <text class="send-text">发送</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 模式切换 -->
+    <view class="mode-toggle">
+      <view 
+        class="toggle-option {{!textMode ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="voice">
+        <text class="toggle-text">语音</text>
+      </view>
+      <view 
+        class="toggle-option {{textMode ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="text">
+        <text class="toggle-text">文本</text>
+      </view>
+    </view>
+
+    <!-- 呼吸建议 -->
+    <view class="breath-suggestion">
+      <view class="suggestion-button" bindtap="goToBreathe">
+        <text class="suggestion-text">现在不想说，先来 60 秒安稳呼吸</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 接收确认 -->
+  <view class="receipt-overlay {{showReceipt ? 'show' : ''}}" wx:if="{{receiptData}}">
+    <view class="receipt-content">
+      <text class="receipt-title">已接收</text>
+      <text class="receipt-info">{{receiptData}}</text>
+      
+      <view class="receipt-responses">
+        <text class="response-text">{{currentResponse}}</text>
+      </view>
+
+      <view class="receipt-actions">
+        <view class="receipt-button" bindtap="goToBreathe">
+          <text class="receipt-button-text">开始呼吸</text>
+        </view>
+      </view>
+
+      <!-- 后续引导 -->
+      <view class="next-suggestion" wx:if="{{showNextSuggestion}}">
+        <text class="suggestion-title">接下来更想要哪一种？</text>
+        <view class="suggestion-options">
+          <view class="suggestion-option" bindtap="goToExplore">
+            <text class="option-text">帮我看清</text>
+          </view>
+          <view class="suggestion-option" bindtap="goToAction">
+            <text class="option-text">给我一个小办法</text>
+          </view>
+          <view class="suggestion-option" bindtap="stayHere">
+            <text class="option-text">先休息</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

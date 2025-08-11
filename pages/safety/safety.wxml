@@ -1,0 +1,147 @@
+<view class="safety-container safe-area-top">
+  <!-- 安全背景 -->
+  <view class="safety-bg"></view>
+
+  <!-- 主内容 -->
+  <view class="safety-content">
+    <!-- 标题区域 -->
+    <view class="safety-header">
+      <view class="safety-icon">
+        <text class="icon-text">🤝</text>
+      </view>
+      <text class="safety-title">你并不孤单</text>
+      <text class="safety-subtitle">这里有专业的帮助和支持，请选择最适合你的方式</text>
+    </view>
+
+    <!-- 紧急热线 -->
+    <view class="emergency-section">
+      <view class="section-title">
+        <text class="title-text">24小时紧急热线</text>
+      </view>
+      
+      <view class="hotline-list">
+        <view class="hotline-item" bindtap="callHotline" data-number="400-161-9995">
+          <view class="hotline-info">
+            <text class="hotline-name">全国心理危机干预热线</text>
+            <text class="hotline-number">400-161-9995</text>
+            <text class="hotline-desc">24小时免费服务</text>
+          </view>
+          <view class="hotline-action">
+            <text class="action-text">拨打</text>
+          </view>
+        </view>
+
+        <view class="hotline-item" bindtap="callHotline" data-number="400-161-9995">
+          <view class="hotline-info">
+            <text class="hotline-name">青少年心理热线</text>
+            <text class="hotline-number">12355</text>
+            <text class="hotline-desc">专为青少年服务</text>
+          </view>
+          <view class="hotline-action">
+            <text class="action-text">拨打</text>
+          </view>
+        </view>
+
+        <view class="hotline-item" bindtap="callHotline" data-number="120">
+          <view class="hotline-info">
+            <text class="hotline-name">急救电话</text>
+            <text class="hotline-number">120</text>
+            <text class="hotline-desc">医疗紧急情况</text>
+          </view>
+          <view class="hotline-action emergency">
+            <text class="action-text">拨打</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 附近机构 -->
+    <view class="nearby-section">
+      <view class="section-title">
+        <text class="title-text">附近专业机构</text>
+      </view>
+      
+      <view class="nearby-button" bindtap="findNearbyServices">
+        <view class="nearby-content">
+          <text class="nearby-text">查找附近的心理咨询中心</text>
+          <text class="nearby-subtitle">专业心理健康服务</text>
+        </view>
+        <view class="nearby-arrow">
+          <text class="arrow-text">→</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 可信联系人 -->
+    <view class="contacts-section" wx:if="{{trustedContacts.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">可信联系人</text>
+      </view>
+      
+      <view class="contacts-list">
+        <view 
+          wx:for="{{trustedContacts}}" 
+          wx:key="id"
+          class="contact-item"
+          bindtap="contactPerson"
+          data-contact="{{item}}">
+          <view class="contact-info">
+            <text class="contact-name">{{item.name}}</text>
+            <text class="contact-relation">{{item.relation}}</text>
+          </view>
+          <view class="contact-actions">
+            <view class="contact-action" bindtap="callContact" data-phone="{{item.phone}}">
+              <text class="action-text">电话</text>
+            </view>
+            <view class="contact-action" bindtap="messageContact" data-contact="{{item}}">
+              <text class="action-text">短信</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 自我照顾提醒 -->
+    <view class="selfcare-section">
+      <view class="section-title">
+        <text class="title-text">当下可以做的</text>
+      </view>
+      
+      <view class="selfcare-list">
+        <view class="selfcare-item" bindtap="startBreathing">
+          <text class="selfcare-text">🫁 深呼吸练习</text>
+          <text class="selfcare-desc">60秒安稳呼吸</text>
+        </view>
+        
+        <view class="selfcare-item" bindtap="findSafeSpace">
+          <text class="selfcare-text">🏠 找个安全的地方</text>
+          <text class="selfcare-desc">确保环境安全</text>
+        </view>
+        
+        <view class="selfcare-item" bindtap="drinkWater">
+          <text class="selfcare-text">💧 喝点水</text>
+          <text class="selfcare-desc">照顾身体需求</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 重要提醒 -->
+    <view class="reminder-section">
+      <view class="reminder-card">
+        <text class="reminder-title">重要提醒</text>
+        <text class="reminder-text">如果你正在经历紧急情况或有伤害自己的想法，请立即拨打120或前往最近的医院急诊科。</text>
+        <text class="reminder-text">你的生命很珍贵，专业的帮助随时可得。</text>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="safety-actions safe-area-bottom">
+      <view class="action-button secondary" bindtap="goBack">
+        <text class="action-text">我知道了</text>
+      </view>
+      <view class="action-button primary" bindtap="callHotline" data-number="400-161-9995">
+        <text class="action-text">立即求助</text>
+      </view>
+    </view>
+  </view>
+</view>

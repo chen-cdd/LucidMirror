@@ -1,0 +1,111 @@
+<view class="inner-world-container safe-area-top">
+  <!-- 顶部导航区 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <view class="nav-title">
+      <text class="nav-text">里世界</text>
+    </view>
+    <view class="nav-right" bindtap="openToolbox">
+      <text class="nav-toolbox">工具箱</text>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <scroll-view class="content-scroll" scroll-y="true">
+    <!-- 快速行动条 -->
+    <view class="quick-actions">
+      <view class="section-title">
+        <text class="title-text">快速行动</text>
+      </view>
+      <view class="quick-buttons">
+        <view class="quick-button" bindtap="quickRecord">
+          <text class="quick-text">随手记录</text>
+        </view>
+        <view class="quick-button" bindtap="quickExplore">
+          <text class="quick-text">理清头绪</text>
+        </view>
+        <view class="quick-button" bindtap="quickAction">
+          <text class="quick-text">给个办法</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 近期感受/阻碍 Chips -->
+    <view class="recent-chips" wx:if="{{recentChips.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">近期感受</text>
+        <text class="title-subtitle">这些是你近期常见的感受/阻碍；没有急切情绪时，也可以当作日记标签来用。</text>
+      </view>
+      <view class="chips-container">
+        <view 
+          wx:for="{{recentChips}}" 
+          wx:key="index"
+          class="chip"
+          bindtap="selectChip"
+          bindlongpress="editChip"
+          data-index="{{index}}"
+          data-chip="{{item}}">
+          <text class="chip-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 微模式卡 -->
+    <view class="micro-modes" wx:if="{{microModes.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">最近模式</text>
+      </view>
+      <view class="modes-container">
+        <view 
+          wx:for="{{microModes}}" 
+          wx:key="id"
+          class="mode-card card card-hover"
+          bindtap="openMicroMode"
+          data-mode="{{item}}">
+          <view class="mode-header">
+            <text class="mode-title">{{item.title}}</text>
+          </view>
+          <view class="mode-content">
+            <text class="mode-trigger">触发场景：{{item.trigger}}</text>
+            <text class="mode-thought">想法：{{item.thought}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态的微模式卡 -->
+    <view class="micro-modes-empty" wx:if="{{microModes.length === 0}}">
+      <view class="section-title">
+        <text class="title-text">模式发现</text>
+      </view>
+      <view class="empty-card card">
+        <text class="empty-title">发现你的模式</text>
+        <text class="empty-subtitle">通过"理清头绪"功能，我会帮你识别和命名常见的情绪模式，让你更了解自己。</text>
+        <view class="empty-action" bindtap="quickExplore">
+          <text class="action-text">开始探索</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 私密周报入口 -->
+    <view class="weekly-report" wx:if="{{settings.weeklyReport}}">
+      <view class="section-title">
+        <text class="title-text">本周概览</text>
+      </view>
+      <view class="weekly-card card card-hover" bindtap="openWeekly">
+        <view class="weekly-content">
+          <text class="weekly-stats">{{weeklyStats.triggers}} 个触发 | {{weeklyStats.effectiveRate}}% 有效</text>
+          <text class="weekly-subtitle">查看详细周报</text>
+        </view>
+        <view class="weekly-arrow">
+          <text class="arrow-text">→</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

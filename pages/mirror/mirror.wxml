@@ -1,0 +1,80 @@
+<view class="mirror-container" bindtap="onMirrorTap" bindlongpress="onMirrorLongPress">
+  <!-- 镜面表面 -->
+  <view class="mirror-surface {{currentState}}" wx:if="{{currentState !== 'inner-world'}}">
+    <!-- 动态水波纹 -->
+    <view 
+      wx:for="{{ripples}}" 
+      wx:key="id"
+      class="ripple"
+      style="left: {{item.x}}px; top: {{item.y}}px; width: {{item.size}}px; height: {{item.size}}px;">
+    </view>
+  </view>
+
+  <!-- S0: 初始状态 -->
+  <view class="state-initial" wx:if="{{currentState === 'initial'}}">
+    <!-- 空白镜面，只有噪点纹理 -->
+  </view>
+
+  <!-- S2: "我在"文字 -->
+  <view class="state-presence {{showPresence ? 'presence-show' : ''}}" wx:if="{{currentState === 'presence'}}">
+    <text class="presence-text">我在</text>
+  </view>
+
+  <!-- S3: 主菜单 -->
+  <view class="state-menu" wx:if="{{currentState === 'menu'}}">
+    <!-- 顶部文案 -->
+    <view class="menu-copy">
+      <text class="copy-line">你好，我是明镜，我一直在这里等你。</text>
+      <text class="copy-line">不止情绪宣泄：即使没有急切的情绪，也可以只是想要记录。</text>
+    </view>
+
+    <!-- 三个主按钮 -->
+    <view class="menu-buttons">
+      <view 
+        class="menu-button {{menuAnimated ? 'button-animated' : ''}}"
+        style="animation-delay: 0ms"
+        bindtap="goToRecord"
+        data-action="record">
+        <text class="button-title">随手记录</text>
+        <text class="button-subtitle">文本 / 语音，想记就记</text>
+      </view>
+
+      <view 
+        class="menu-button {{menuAnimated ? 'button-animated' : ''}}"
+        style="animation-delay: 40ms"
+        bindtap="goToExplore"
+        data-action="clarity">
+        <text class="button-title">理清头绪</text>
+        <text class="button-subtitle">两问看清当前模式</text>
+      </view>
+
+      <view 
+        class="menu-button {{menuAnimated ? 'button-animated' : ''}}"
+        style="animation-delay: 80ms"
+        bindtap="goToAction"
+        data-action="action">
+        <text class="button-title">给个办法</text>
+        <text class="button-subtitle">当场可做的 2 分钟</text>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="menu-footer">
+      <text class="footer-text">原文默认不存，仅保存统计与选择。你可在设置中更改。</text>
+    </view>
+  </view>
+
+  <!-- 下滑转场提示 -->
+  <view class="swipe-hint {{currentState === 'menu' ? 'hint-show' : ''}}" wx:if="{{!isDemoMode}}">
+    <view class="hint-arrow">↓</view>
+    <text class="hint-text">下滑进入里世界</text>
+  </view>
+
+  <!-- 手势处理区域 -->
+  <view 
+    class="gesture-area"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd">
+  </view>
+</view>
