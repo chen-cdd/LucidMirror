@@ -12,7 +12,10 @@
 
   <!-- S0: 初始状态 -->
   <view class="state-initial" wx:if="{{currentState === 'initial'}}">
-    <!-- 空白镜面，只有噪点纹理 -->
+    <!-- 点击提示 -->
+    <view class="mirror-hint">
+      <text class="hint-text">轻触镜面</text>
+    </view>
   </view>
 
   <!-- S2: "我在"文字 -->
@@ -34,6 +37,7 @@
         class="menu-button {{menuAnimated ? 'button-animated' : ''}}"
         style="animation-delay: 0ms"
         bindtap="goToRecord"
+        catchtap="goToRecord"
         data-action="record">
         <text class="button-title">随手记录</text>
         <text class="button-subtitle">文本 / 语音，想记就记</text>
@@ -43,6 +47,7 @@
         class="menu-button {{menuAnimated ? 'button-animated' : ''}}"
         style="animation-delay: 40ms"
         bindtap="goToExplore"
+        catchtap="goToExplore"
         data-action="clarity">
         <text class="button-title">理清头绪</text>
         <text class="button-subtitle">两问看清当前模式</text>
@@ -52,6 +57,7 @@
         class="menu-button {{menuAnimated ? 'button-animated' : ''}}"
         style="animation-delay: 80ms"
         bindtap="goToAction"
+        catchtap="goToAction"
         data-action="action">
         <text class="button-title">给个办法</text>
         <text class="button-subtitle">当场可做的 2 分钟</text>
@@ -75,6 +81,7 @@
     class="gesture-area"
     bindtouchstart="onTouchStart"
     bindtouchmove="onTouchMove"
-    bindtouchend="onTouchEnd">
+    bindtouchend="onTouchEnd"
+    catchtouchmove="onTouchMove">
   </view>
 </view>

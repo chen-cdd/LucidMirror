@@ -7,6 +7,7 @@ Page({
     menuAnimated: false,
     ripples: [],
     isDemoMode: false,
+    isTransitioning: false,
     // 手势相关
     touchStartY: 0,
     touchStartTime: 0,
@@ -161,6 +162,7 @@ Page({
   onTouchStart: function (e) {
     if (this.data.currentState !== 'menu' || this.data.isDemoMode) return;
     
+    console.log('Touch start:', e.touches[0].clientY);
     this.setData({
       touchStartY: e.touches[0].clientY,
       touchStartTime: Date.now()
@@ -174,8 +176,11 @@ Page({
     const moveY = e.touches[0].clientY;
     const deltaY = moveY - this.data.touchStartY;
     
-    // 下滑超过50px触发转场
-    if (deltaY > 50) {
+    console.log('Touch move deltaY:', deltaY);
+    
+    // 下滑超过80px触发转场
+    if (deltaY > 80) {
+      console.log('Triggering transition to inner world');
       this.startTransitionToInnerWorld();
     }
   },
@@ -187,16 +192,28 @@ Page({
       touchStartY: 0,
       touchStartTime: 0
     });
+    console.log('Touch end');
   },
 
   // 开始转场到里世界
   startTransitionToInnerWorld: function () {
+    // 防止重复触发
+    if (this.data.isTransitioning) return;
+    
+    this.setData({ isTransitioning: true });
+    
     // 埋点：进入里世界转场
     app.trackEvent('enter_inner_world');
     
     // 跳转到里世界首页
     wx.navigateTo({
-      url: '/pages/inner-world/inner-world'
+      url: '/pages/inner-world/inner-world',
+      success: () => {
+        // 重置状态
+        setTimeout(() => {
+          this.setData({ isTransitioning: false });
+        }, 1000);
+      }
     });
   },
 
